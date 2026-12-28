@@ -34,7 +34,7 @@
 
     <brave.version>5.9.1</brave.version>
     <dropwizard.version>4.0.7</dropwizard.version>
-    <cassandra-driver.version>4.17.0</cassandra-driver.version>
+    <cassandra-driver.version>4.19.4</cassandra-driver.version>
     <cassandra-brave.version>0.13.1</cassandra-brave.version>
   </properties>
 
@@ -56,7 +56,7 @@
       <artifactId>dropwizard-core</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.datastax.oss</groupId>
+      <groupId>org.apache.cassandra</groupId>
       <artifactId>java-driver-core</artifactId>
       <version>${cassandra-driver.version}</version>
     </dependency>
@@ -69,6 +69,13 @@
       <groupId>io.zipkin.brave.cassandra</groupId>
       <artifactId>brave-instrumentation-cassandra-driver</artifactId>
       <version>${cassandra-brave.version}</version>
+    </dependency>
+    <!-- Compile-time nullability annotations (edu.umd.cs.findbugs / javax.annotation); org.apache.cassandra:java-driver-core only has them in provided scope -->
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs-annotations</artifactId>
+      <version>3.1.12</version>
+      <scope>provided</scope>
     </dependency>
 
     <!-- test dependencies -->
